@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Reel Legends — A Tiny Fishing Game</title>
+<meta name="description" content="Pick a spot, cast, read the bite, and reel in legendary fish before sunset. Earn coins, upgrade your gear, fill the catch log.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="wrap">
+  <div id="stage">
+    <canvas id="game" width="1280" height="720"></canvas>
+
+    <div class="hud" id="topbar">
+      <div style="display:flex;gap:8px">
+        <div class="pill"><small>Score</small><b id="score">0</b></div>
+        <div class="pill"><small>Caught</small><b id="caught">0</b></div>
+        <div class="pill" id="comboPill" style="display:none"><small>Combo</small><b id="combo">×1</b></div>
+      </div>
+      <div id="spotBar" role="group" aria-label="Fishing spot">
+        <button class="spotBtn" data-spot="0">☀ Sunny Shallows</button>
+        <button class="spotBtn" data-spot="1">🌿 Reed Bay</button>
+        <button class="spotBtn" data-spot="2">🌊 Deep Trench</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:flex-start">
+        <div class="pill" id="timerPill"><small>Sunset in</small><b id="timer">3:00</b></div>
+        <div id="btns">
+          <button class="iconbtn" id="soundBtn" title="Sound on/off" aria-label="Toggle sound">♪</button>
+          <button class="iconbtn" id="pauseBtn" title="Pause (P)" aria-label="Pause">❚❚</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud panel" id="logPanel">
+      <div class="panelTitle">📒 Catch Log <span id="speciesCount">0/12 species</span></div>
+      <div id="logList"><div class="logEmpty">No fish yet — land one and it goes in the log.</div></div>
+      <div id="earnings">Today's earnings <b id="earnedTotal">$0</b> · spendable <b id="coinBalance">$0</b></div>
+    </div>
+
+    <div class="hud panel" id="shopPanel">
+      <div class="panelTitle">🛠 Gear Shop <span>keys Q · W · E</span></div>
+      <button class="gearBtn" id="gearRod"></button>
+      <button class="gearBtn" id="gearBait"></button>
+      <button class="gearBtn" id="gearLine"></button>
+    </div>
+
+    <div class="hud" id="toast"></div>
+    <div class="hud" id="banner"><div class="big"></div><div class="sub"></div></div>
+    <div class="hud" id="prompt"><span id="promptText"></span></div>
+
+    <div class="hud" id="powerWrap">
+      <div class="label">CAST POWER</div>
+      <div id="powerBar"><div id="powerFill"></div></div>
+    </div>
+
+    <div class="hud" id="reelWrap">
+      <div class="row"><span>Line tension — stay in the green</span><span id="fishNameHud"></span></div>
+      <div class="meter"><div id="tensionZone"></div><div id="tensionNeedle"></div></div>
+      <div class="row"><span>Reel progress</span><span>Fish stamina</span></div>
+      <div class="meter"><div id="progressFill"></div></div>
+      <div class="meter"><div id="staminaFill"></div></div>
+    </div>
+
+    <div class="overlay" id="startScreen">
+      <div class="card">
+        <div class="kicker">Three minutes to sunset</div>
+        <h1>Reel <em>Legends</em></h1>
+        <p>Pick a fishing spot, read the bite, and land as many fish as you can
+           before the sun goes down. Earnings buy better gear — and somewhere in
+           the Deep Trench, a legend is circling.</p>
+        <div class="how">
+          <div><b>1 · Spot &amp; Cast</b><span>Choose <b>Shallows, Reed Bay or Deep Trench</b> (keys 1–3). Hold <b>Space</b> to charge, release to cast — farther reaches rarer fish.</span></div>
+          <div><b>2 · Read the bite</b><span>Nibbles are teases. When the bobber <b>plunges</b> and “!” pops, tap fast to set the hook.</span></div>
+          <div><b>3 · Reel &amp; upgrade</b><span>Hold to reel, release to ease tension. Spend earnings in the <b>gear shop</b> on rod, bait and line.</span></div>
+        </div>
+        <button class="cta" id="startBtn">Start fishing</button>
+        <p class="fine" id="bestLine">Keyboard, mouse &amp; touch supported · Sound on for splashes ♪</p>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="endScreen">
+      <div class="card">
+        <div class="kicker">The sun has set</div>
+        <h1 id="endTitle">Nice haul!</h1>
+        <div class="stats">
+          <div><b id="endScore">0</b><span>Score</span></div>
+          <div><b id="endCaught">0</b><span>Fish caught</span></div>
+          <div><b id="endEarned">$0</b><span>Earned today</span></div>
+          <div><b id="endBest">—</b><span>Best catch</span></div>
+        </div>
+        <div id="collection"></div>
+        <button class="cta" id="againBtn">Fish again</button>
+        <p class="fine" id="endFine"></p>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="pauseScreen">
+      <div class="card">
+        <div class="kicker">Paused</div>
+        <h1>Taking a breath</h1>
+        <p>The fish aren't going anywhere. Probably.</p>
+        <button class="cta" id="resumeBtn">Back to the lake</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/fish-data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/fish-art.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
