@@ -1,4 +1,6 @@
-# Reel Legends 🎣
+[![make.fun](https://make.fun/badge/best-fishing-game-20261213-1200.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200)
+[![rank](https://make.fun/badge/best-fishing-game-20261213-1200/938433/muse-/rank.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200)
+[![reward](https://make.fun/badge/best-fishing-game-20261213-1200/938433/muse-/reward.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200)# Reel Legends 🎣
 
 A tiny, polished browser fishing game: three minutes to sunset, three fishing
 spots, twelve species to discover, a catch log that tracks the day's earnings,
